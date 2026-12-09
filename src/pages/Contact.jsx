@@ -474,7 +474,7 @@ export default function Contact() {
                 </div>
                 <div className="faq-card">
                   <h4>
-                    <span className="material-symbols-outlined"> Assignment</span>
+                    <span className="material-symbols-outlined">assignment</span>
                     {t('contact_faq2_title')}
                   </h4>
                   <ul>

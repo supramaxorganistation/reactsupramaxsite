@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import './Home.css'
 
+// Must match the preload in public/theme-init.js so the browser reuses it.
+const HERO_IMG = 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&q=70&w='
+
 export default function Home() {
   const { t } = useLanguage()
 
@@ -11,10 +14,13 @@ export default function Home() {
       <section className="hero">
         <div className="hero__bg">
           <img
-            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1600&q=80"
+            src={`${HERO_IMG}1024`}
+            srcSet={`${HERO_IMG}640 640w, ${HERO_IMG}1024 1024w, ${HERO_IMG}1600 1600w`}
+            sizes="100vw"
             alt=""
             className="hero__bg-img"
             loading="eager"
+            fetchPriority="high"
           />
           <div className="hero__bg-overlay" />
         </div>
@@ -115,7 +121,7 @@ export default function Home() {
             <div className="service-card">
               <div className="service-card__img-wrap">
                 <img
-                  src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600&q=80"
+                  src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&w=600&q=70"
                   alt="Panneaux solaires sur toiture résidentielle"
                   className="service-card__img"
                   loading="lazy"
@@ -135,7 +141,7 @@ export default function Home() {
             <div className="service-card service-card--featured">
               <div className="service-card__img-wrap">
                 <img
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80"
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&w=600&q=70"
                   alt="Bureau moderne avec installation solaire"
                   className="service-card__img"
                   loading="lazy"
@@ -155,7 +161,7 @@ export default function Home() {
             <div className="service-card">
               <div className="service-card__img-wrap">
                 <img
-                  src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=600&q=80"
+                  src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&w=600&q=70"
                   alt="Site industriel avec panneaux solaires"
                   className="service-card__img"
                   loading="lazy"

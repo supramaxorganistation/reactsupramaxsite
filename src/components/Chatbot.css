@@ -88,7 +88,7 @@
   width: 28px;
   height: 28px;
   border-radius: var(--radius-full);
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
   flex-shrink: 0;
   transition: all var(--duration-fast);
 }

@@ -212,7 +212,7 @@
 /* ── Responsive ─────────────────────────────────────── */
 @media (max-width: 900px) {
   .header__nav,
-  .header__cta {
+  .header .header__cta {
     display: none;
   }
 

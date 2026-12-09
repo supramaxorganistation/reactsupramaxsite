@@ -985,3 +985,8 @@ p {
 [dir="rtl"] .timeline__content {
   text-align: right;
 }
+
+/* Reveal-from-side animations start off-screen: never let them widen the page on mobile */
+main {
+  overflow-x: clip;
+}
