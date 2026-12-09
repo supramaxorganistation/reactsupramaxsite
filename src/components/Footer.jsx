@@ -24,7 +24,7 @@ export default function Footer() {
           </div>
 
           <div className="footer__links-group">
-            <h4 className="footer__heading">{t('footer_nav')}</h4>
+            <h2 className="footer__heading">{t('footer_nav')}</h2>
             <nav aria-label="Footer navigation">
               <Link to="/" className="footer__link">{t('nav_home')}</Link>
               <Link to="/services" className="footer__link">{t('nav_services')}</Link>
@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
 
           <div className="footer__links-group">
-            <h4 className="footer__heading">{t('footer_services')}</h4>
+            <h2 className="footer__heading">{t('footer_services')}</h2>
             <nav>
               <Link to="/services" className="footer__link">{t('footer_service_audit')}</Link>
               <Link to="/services" className="footer__link">{t('footer_service_install')}</Link>
@@ -45,7 +45,7 @@ export default function Footer() {
           </div>
 
           <div className="footer__links-group">
-            <h4 className="footer__heading">{t('footer_contact')}</h4>
+            <h2 className="footer__heading">{t('footer_contact')}</h2>
             <div className="footer__contact-items">
               <div className="footer__contact-item">
                 <span className="material-symbols-outlined">location_on</span>

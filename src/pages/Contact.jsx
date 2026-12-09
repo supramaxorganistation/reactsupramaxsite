@@ -389,12 +389,17 @@ export default function Contact() {
                 {sendError && <span className="form-error" style={{ fontSize: 'var(--text-small)' }}>{sendError}</span>}
 
                 <div className="form-group contact-captcha">
-                  <ReCAPTCHA
-                    ref={captchaRef}
-                    sitekey={RECAPTCHA_SITE_KEY}
-                    onChange={(val) => setCaptchaToken(val || '')}
-                    hl="fr"
-                  />
+                  {RECAPTCHA_SITE_KEY ? (
+                    <ReCAPTCHA
+                      ref={captchaRef}
+                      sitekey={RECAPTCHA_SITE_KEY}
+                      onChange={(val) => setCaptchaToken(val || '')}
+                      hl="fr"
+                    />
+                  ) : (
+                    // Sans clé, reCAPTCHA plante toute la page : on affiche un message à la place.
+                    <span className="form-error">reCAPTCHA non configuré (VITE_RECAPTCHA_SITE_KEY).</span>
+                  )}
                 </div>
 
                 <button
@@ -469,7 +474,7 @@ export default function Contact() {
                 </div>
                 <div className="faq-card">
                   <h4>
-                    <span className="material-symbols-outlined"> Assignment</span>
+                    <span className="material-symbols-outlined">assignment</span>
                     {t('contact_faq2_title')}
                   </h4>
                   <ul>

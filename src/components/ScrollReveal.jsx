@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
+const SELECTOR = '[data-reveal], [data-stagger]'
+
 export default function ScrollReveal() {
   const { pathname } = useLocation()
 
@@ -10,24 +12,33 @@ export default function ScrollReveal() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('revealed')
+            observer.unobserve(entry.target)
           }
         })
       },
       { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     )
 
-    // Small delay to let React render new page DOM
-    const timer = setTimeout(() => {
-      const elements = document.querySelectorAll('[data-reveal], [data-stagger]')
-      elements.forEach((el) => {
-        if (!el.classList.contains('revealed')) {
-          observer.observe(el)
-        }
+    const watch = (root) => {
+      if (!(root instanceof Element)) return
+      const els = root.matches(SELECTOR) ? [root] : []
+      els.push(...root.querySelectorAll(SELECTOR))
+      els.forEach((el) => {
+        if (!el.classList.contains('revealed')) observer.observe(el)
       })
-    }, 50)
+    }
+
+    watch(document.body)
+
+    // Les pages sont chargées à la demande (React.lazy) : on observe aussi
+    // les éléments ajoutés après coup.
+    const mutations = new MutationObserver((records) => {
+      records.forEach((r) => r.addedNodes.forEach(watch))
+    })
+    mutations.observe(document.body, { childList: true, subtree: true })
 
     return () => {
-      clearTimeout(timer)
+      mutations.disconnect()
       observer.disconnect()
     }
   }, [pathname])

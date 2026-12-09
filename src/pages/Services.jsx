@@ -11,7 +11,7 @@ export default function Services() {
       title: t('service1_title'),
       desc: t('service1_desc'),
       details: [t('service1_d1'), t('service1_d2'), t('service1_d3')],
-      img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80',
+      img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&w=600&q=70',
       imgAlt: 'Ingénieur analysant des données de performance solaire',
     },
     {
@@ -19,7 +19,7 @@ export default function Services() {
       title: t('service2_title'),
       desc: t('service2_desc'),
       details: [t('service2_d1'), t('service2_d2'), t('service2_d3')],
-      img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&q=80',
+      img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&w=600&q=70',
       imgAlt: 'Champ de panneaux solaires photovoltaïques',
     },
     {
@@ -27,7 +27,7 @@ export default function Services() {
       title: t('service3_title'),
       desc: t('service3_desc'),
       details: [t('service3_d1'), t('service3_d2'), t('service3_d3')],
-      img: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600&q=80',
+      img: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&w=600&q=70',
       imgAlt: 'Système de stockage batterie pour énergie solaire',
     },
     {
@@ -35,7 +35,7 @@ export default function Services() {
       title: t('service4_title'),
       desc: t('service4_desc'),
       details: [t('service4_d1'), t('service4_d2'), t('service4_d3')],
-      img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80',
+      img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&w=600&q=70',
       imgAlt: 'Tableau de bord de supervision énergétique',
     },
   ]
