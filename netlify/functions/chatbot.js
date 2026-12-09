@@ -27,14 +27,17 @@ const isAllowedOrigin = (event) => {
   if (process.env.NETLIFY_DEV === 'true' || process.env.CONTEXT === 'dev') return true;
   const origin = event.headers?.origin || '';
   if (ALLOWED_ORIGINS.has(origin)) return true;
-  // Previews Netlify du même site (deploy-preview-xx--site.netlify.app)
-  const siteHost = process.env.URL ? new URL(process.env.URL).host : '';
-  try {
-    const host = new URL(origin).host;
-    return Boolean(siteHost) && (host === siteHost || host.endsWith(`--${siteHost}`));
-  } catch {
-    return false;
-  }
+  // Adresses propres à ce déploiement Netlify (deploy previews, branch deploys),
+  // fournies par Netlify : URL, DEPLOY_PRIME_URL, DEPLOY_URL.
+  return [process.env.URL, process.env.DEPLOY_PRIME_URL, process.env.DEPLOY_URL]
+    .filter(Boolean)
+    .some((u) => {
+      try {
+        return new URL(u).origin === origin;
+      } catch {
+        return false;
+      }
+    });
 };
 
 // Appel direct à /.netlify/functions/chatbot = contournement de la limite de
