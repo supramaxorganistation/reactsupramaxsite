@@ -50,7 +50,7 @@
     # Commencer en Report-Only : vérifier la console du navigateur sur toutes les
     # pages (formulaire + reCAPTCHA + carte + chatbot), puis renommer la clé en
     # "Content-Security-Policy" pour l'appliquer.
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'sha256-Pj4ndGjKS2GWfJF9JEjYZ85Xhnxgzfn5Gx0csmQiIi8=' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://*.tile.openstreetmap.org; connect-src 'self' https://api.web3forms.com https://nominatim.openstreetmap.org; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'sha256-Pj4ndGjKS2GWfJF9JEjYZ85Xhnxgzfn5Gx0csmQiIi8=' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://*.tile.openstreetmap.org; connect-src 'self' https://api.web3forms.com https://nominatim.openstreetmap.org; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 # Fichiers versionnés par Vite (hash dans le nom) : cache d'un an.
 [[headers]]
