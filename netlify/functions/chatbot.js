@@ -27,17 +27,30 @@ const isAllowedOrigin = (event) => {
   if (process.env.NETLIFY_DEV === 'true' || process.env.CONTEXT === 'dev') return true;
   const origin = event.headers?.origin || '';
   if (ALLOWED_ORIGINS.has(origin)) return true;
-  // Adresses propres à ce déploiement Netlify (deploy previews, branch deploys),
-  // fournies par Netlify : URL, DEPLOY_PRIME_URL, DEPLOY_URL.
-  return [process.env.URL, process.env.DEPLOY_PRIME_URL, process.env.DEPLOY_URL]
-    .filter(Boolean)
-    .some((u) => {
-      try {
-        return new URL(u).origin === origin;
-      } catch {
-        return false;
-      }
-    });
+  // Adresses Netlify de CE site : <nom>.netlify.app et *--<nom>.netlify.app
+  // (deploy previews, branch deploys). Seul Netlify peut créer ces sous-domaines.
+  let host;
+  try {
+    const u = new URL(origin);
+    if (u.protocol !== 'https:') return false;
+    host = u.host;
+  } catch {
+    return false;
+  }
+  const siteHosts = new Set();
+  if (process.env.SITE_NAME) siteHosts.add(`${process.env.SITE_NAME}.netlify.app`);
+  for (const v of [process.env.DEPLOY_URL, process.env.DEPLOY_PRIME_URL, process.env.URL]) {
+    try {
+      const h = new URL(v).host;
+      if (h.endsWith('.netlify.app')) siteHosts.add(h.includes('--') ? h.split('--').pop() : h);
+    } catch {
+      /* variable absente */
+    }
+  }
+  for (const siteHost of siteHosts) {
+    if (host === siteHost || host.endsWith(`--${siteHost}`)) return true;
+  }
+  return false;
 };
 
 // Appel direct à /.netlify/functions/chatbot = contournement de la limite de
